@@ -1,0 +1,123 @@
+/* Mise en page des PDF publiés (rendu par Chrome sans affichage). */
+
+@page {
+  size: Letter;
+  margin: 16mm 15mm 18mm 15mm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "Fira Sans", "DejaVu Sans", sans-serif;
+    font-size: 8pt;
+    color: #777;
+  }
+}
+
+html {
+  font-family: "Fira Sans", "DejaVu Sans", sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  color: #1f2328;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 19pt;
+  line-height: 1.2;
+  color: #1b5e20;
+  margin: 6pt 0 8pt;
+}
+
+h2 {
+  font-size: 13.5pt;
+  color: #1b5e20;
+  border-bottom: 1.5px solid #c8e6c9;
+  padding-bottom: 2pt;
+  margin: 18pt 0 6pt;
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 11pt;
+  margin: 12pt 0 4pt;
+  break-after: avoid;
+}
+
+p {
+  margin: 0 0 6pt;
+}
+
+a {
+  color: #1565c0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+blockquote {
+  margin: 10pt 0;
+  padding: 6pt 10pt;
+  background: #f4f8f4;
+  border-left: 3px solid #66bb6a;
+  font-size: 9pt;
+}
+
+blockquote p {
+  margin: 0 0 4pt;
+}
+
+ul {
+  margin: 0 0 6pt;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 2pt;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6pt 0 10pt;
+  font-size: 8.8pt;
+  line-height: 1.32;
+}
+
+thead {
+  display: table-header-group;
+}
+
+th {
+  background: #e8f5e9;
+  text-align: left;
+  font-weight: 600;
+}
+
+th, td {
+  border: 0.6px solid #c9d1c9;
+  padding: 3pt 5pt;
+  vertical-align: top;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+tbody tr:nth-child(even) td {
+  background: #fafbfa;
+}
+
+/* Colonne de numéro étroite, colonne Sources compacte. */
+td:first-child, th:first-child {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+}
+
+td:nth-child(2), th:nth-child(2) {
+  min-width: 30mm;
+}
+
+strong {
+  font-weight: 600;
+}
