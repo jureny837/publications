@@ -1,0 +1,590 @@
+/* Thème « présentation » des guides bio (rendu par Chrome sans affichage, format lettre paysage).
+   Les polices sont déclarées par construire.py (intégrées au document). */
+
+:root {
+  --foret: #14532d;
+  --foret-fonce: #0b3d22;
+  --sarcelle: #0f766e;
+  --menthe: #d1fae5;
+  --creme: #f6f8f3;
+  --encre: #1f2933;
+  --gris: #5b6673;
+  --trait: #dfe5dc;
+}
+
+.c-rouge  { --c: #b42318; --c-clair: #fef3f2; --c-trait: #fecdca; }
+.c-orange { --c: #c4320a; --c-clair: #fff4ed; --c-trait: #fed7b8; }
+.c-ambre  { --c: #a15c07; --c-clair: #fffaeb; --c-trait: #fde68a; }
+.c-vert   { --c: #067647; --c-clair: #ecfdf3; --c-trait: #abefc6; }
+.c-neutre { --c: #14532d; --c-clair: #f1f7f2; --c-trait: #cfe3d4; }
+
+@page {
+  size: 11in 8.5in;
+  margin: 0.45in 0.55in 0.62in 0.55in;
+  @bottom-left {
+    content: var(--pied, "");
+    font-family: "Inter", sans-serif;
+    font-size: 7.5pt;
+    color: #7b8794;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Inter", sans-serif;
+    font-size: 7.5pt;
+    color: #7b8794;
+  }
+}
+
+@page couverture {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: "Inter", "Fira Sans", "DejaVu Sans", sans-serif;
+  font-size: 10pt;
+  line-height: 1.42;
+  color: var(--encre);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body { margin: 0; }
+
+p { margin: 0 0 6pt; }
+a { color: #0b6e63; text-decoration: none; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+img.ic { width: 1em; height: 1em; vertical-align: -0.14em; }
+
+/* ---------- Couverture ---------- */
+
+.couverture {
+  page: couverture;
+  position: relative;
+  width: 11in;
+  height: 8.5in;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255,255,255,0.10) 0 1.6in, transparent 1.6in),
+    radial-gradient(circle at 96% 92%, rgba(255,255,255,0.07) 0 2.4in, transparent 2.4in),
+    radial-gradient(circle at 6% 104%, rgba(209,250,229,0.10) 0 1.9in, transparent 1.9in),
+    linear-gradient(135deg, #0b3d22 0%, #14532d 48%, #0f766e 100%);
+  break-after: page;
+}
+
+.couv-texte {
+  position: absolute;
+  left: 0.85in;
+  top: 1.05in;
+  width: 5.15in;
+}
+
+.couv-etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: 6pt;
+  padding: 4pt 11pt;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.couverture h1 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 34pt;
+  line-height: 1.08;
+  margin: 18pt 0 12pt;
+  color: #fff;
+}
+
+.couv-sous-titre {
+  font-size: 14pt;
+  line-height: 1.35;
+  color: #d1fae5;
+  margin: 0 0 18pt;
+}
+
+.couv-maj {
+  display: inline-block;
+  padding: 6pt 13pt;
+  border-radius: 8pt;
+  background: #fff;
+  color: var(--foret);
+  font-weight: 700;
+  font-size: 10.5pt;
+  margin-bottom: 12pt;
+}
+
+.couv-dates {
+  font-size: 9pt;
+  line-height: 1.45;
+  color: rgba(255,255,255,0.82);
+  max-width: 5.2in;
+}
+
+.couv-illustration {
+  position: absolute;
+  right: 0.75in;
+  top: 1.55in;
+  width: 3.9in;
+  height: 3.9in;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+  border: 1.5px solid rgba(255,255,255,0.22);
+}
+
+.couv-illustration .centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.75in;
+  height: 1.75in;
+  margin: -0.875in 0 0 -0.875in;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6pt 18pt rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.couv-illustration .centre img { width: 1.05in; height: 1.05in; }
+
+.couv-illustration .orbite {
+  position: absolute;
+  width: 0.78in;
+  height: 0.78in;
+  margin: -0.39in 0 0 -0.39in;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3pt 10pt rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.couv-illustration .orbite img { width: 0.5in; height: 0.5in; }
+
+.couv-avertissement {
+  position: absolute;
+  left: 0.85in;
+  bottom: 0.75in;
+  width: 6.2in;
+  padding: 8pt 12pt;
+  border-left: 3px solid #6ee7b7;
+  background: rgba(0,0,0,0.16);
+  font-size: 8.5pt;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.couv-avertissement p { margin: 0; }
+
+.couv-pied {
+  position: absolute;
+  right: 0.85in;
+  bottom: 0.78in;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ---------- Bandeaux de section ---------- */
+
+section.chapitre, section.page-intro, section.apercu { break-before: page; }
+/* Sections courtes : elles suivent la précédente s'il reste de la place, sans se couper. */
+section.chapitre.suite { break-before: auto; break-inside: avoid; margin-top: 20pt; }
+
+.bandeau {
+  display: flex;
+  align-items: center;
+  gap: 14pt;
+  padding: 13pt 18pt;
+  margin: 0 0 12pt;
+  border-radius: 12pt;
+  background: var(--c);
+  color: #fff;
+  break-after: avoid;
+  background-image: radial-gradient(circle at 100% 0%, rgba(255,255,255,0.16) 0 1.1in, transparent 1.1in);
+}
+
+.bandeau-icone {
+  flex: none;
+  width: 0.62in;
+  height: 0.62in;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bandeau-icone img { width: 0.34in; height: 0.34in; }
+
+.bandeau h2, .bandeau .bandeau-titre {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 21pt;
+  line-height: 1.1;
+  margin: 0;
+  color: #fff;
+}
+
+.bandeau-desc {
+  margin: 4pt 0 0;
+  font-size: 10.5pt;
+  line-height: 1.38;
+  color: rgba(255,255,255,0.93);
+  max-width: 7.4in;
+}
+
+.bandeau-desc em { font-style: normal; }
+
+/* ---------- Page « Avant de commencer » ---------- */
+
+.intro-grille {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12pt;
+  margin-bottom: 12pt;
+  align-items: start;
+}
+
+.carte {
+  border: 1px solid var(--trait);
+  border-radius: 10pt;
+  background: var(--creme);
+  padding: 11pt 14pt;
+  break-inside: avoid;
+}
+
+.carte-titre {
+  font-weight: 700;
+  font-size: 11pt;
+  color: var(--foret);
+  margin: 0 0 6pt;
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+}
+
+.carte-lire p { font-size: 10pt; line-height: 1.48; }
+
+.legende { list-style: none; margin: 0; padding: 0; font-size: 9.3pt; }
+.legende li { display: flex; align-items: center; gap: 8pt; margin: 0 0 5pt; }
+.pastille-couleur { flex: none; width: 13pt; height: 13pt; border-radius: 4pt; background: var(--c); }
+
+.journal { break-inside: auto; }
+
+.journal-intro { font-size: 9.3pt; color: var(--gris); margin-bottom: 8pt; }
+
+.frise {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  column-gap: 22pt;
+}
+
+.frise li {
+  break-inside: avoid;
+  position: relative;
+  padding: 0 0 8pt 14pt;
+  border-left: 2px solid #a7d7b8;
+  margin-left: 4pt;
+  font-size: 9.3pt;
+  line-height: 1.42;
+}
+
+.frise li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 3pt;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sarcelle);
+  border: 2px solid #fff;
+}
+
+.frise-date {
+  display: block;
+  font-weight: 700;
+  color: var(--sarcelle);
+  font-size: 9pt;
+  margin-bottom: 1pt;
+}
+
+/* ---------- Vue d'ensemble ---------- */
+
+.apercu-grille { display: grid; gap: 10pt; }
+.apercu-grille.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.apercu-grille.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.apercu-col {
+  border-radius: 10pt;
+  background: var(--c-clair);
+  border: 1px solid var(--c-trait);
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+.apercu-tete {
+  background: var(--c);
+  color: #fff;
+  padding: 7pt 10pt;
+  font-weight: 700;
+  font-size: 10.5pt;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 7pt;
+}
+
+.apercu-tete img { width: 15pt; height: 15pt; flex: none; }
+.apercu-tete small { display: block; font-weight: 500; font-size: 8.5pt; opacity: 0.92; }
+
+.apercu-col ul { list-style: none; margin: 0; padding: 6pt 8pt 7pt; }
+
+.apercu-col li {
+  display: flex;
+  align-items: center;
+  gap: 5pt;
+  padding: 2.2pt 0;
+  font-size: 9pt;
+  line-height: 1.2;
+  border-bottom: 1px dashed var(--c-trait);
+}
+
+.apercu-col li:last-child { border-bottom: none; }
+
+.apercu-col .n {
+  flex: none;
+  min-width: 15pt;
+  text-align: right;
+  font-weight: 700;
+  color: var(--c);
+  font-size: 8.5pt;
+}
+
+.apercu-col li img { width: 13pt; height: 13pt; flex: none; }
+.apercu-col .nom { flex: 1; }
+
+.point-nouveau {
+  flex: none;
+  font-size: 6.5pt;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--sarcelle);
+  border-radius: 999px;
+  padding: 1pt 4pt;
+}
+
+/* ---------- Tableaux ---------- */
+
+table.guide {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 9.5pt;
+  line-height: 1.37;
+  border: 1px solid var(--c-trait);
+  border-radius: 10pt;
+  overflow: hidden;
+}
+
+table.guide thead th {
+  background: var(--c);
+  color: #fff;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 6pt 8pt;
+}
+
+table.guide td {
+  padding: 5pt 8pt;
+  vertical-align: top;
+  border-top: 1px solid var(--c-trait);
+}
+
+table.guide tbody tr:nth-child(even) td { background: var(--c-clair); }
+table.guide tr { break-inside: avoid; }
+table.guide thead { display: table-header-group; }
+
+table.guide col.col-rang { width: 0.72in; }
+table.guide col.col-aliment { width: 2.05in; }
+table.guide col.col-choix { width: 1.12in; }
+table.guide col.col-sources { width: 0.95in; }
+
+td.rang { text-align: center; }
+
+.rang-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22pt;
+  height: 22pt;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-weight: 800;
+  font-size: 9.5pt;
+}
+
+.mvt {
+  display: block;
+  margin: 4pt auto 0;
+  width: max-content;
+  padding: 1pt 5pt;
+  border-radius: 999px;
+  font-size: 7.5pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mvt.haut { background: #dcfae6; color: #05603a; }
+.mvt.bas { background: #fee4e2; color: #b42318; }
+
+td.aliment { font-weight: 700; font-size: 10pt; line-height: 1.3; }
+
+.aliment-ligne { display: flex; align-items: flex-start; gap: 7pt; }
+.aliment-ligne img.ic-aliment { width: 22pt; height: 22pt; flex: none; margin-top: -1pt; }
+
+.nouveau {
+  display: inline-block;
+  margin: 0 0 4pt;
+  padding: 1.5pt 6pt;
+  border-radius: 999px;
+  background: var(--sarcelle);
+  color: #fff;
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+td.pourquoi { color: #27313b; }
+
+td.sources { font-size: 8.3pt; color: var(--gris); }
+
+.choix {
+  display: inline-block;
+  padding: 2pt 7pt;
+  border-radius: 999px;
+  font-size: 8pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.choix-bio { background: #067647; color: #fff; }
+.choix-possible { background: #dcfae6; color: #05603a; border: 1px solid #75e0a7; }
+.choix-conv { background: #eef1f4; color: #39434d; border: 1px solid #d0d7de; }
+
+p.note {
+  margin: 8pt 0 0;
+  font-size: 9pt;
+  color: var(--gris);
+}
+
+/* ---------- Encadrés et cartes de conseils ---------- */
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(var(--nb, 2), 1fr);
+  gap: 10pt;
+}
+
+.carte-conseil {
+  display: flex;
+  gap: 10pt;
+  align-items: flex-start;
+  border-radius: 10pt;
+  border: 1px solid var(--c-trait, var(--trait));
+  background: var(--c-clair, var(--creme));
+  padding: 10pt 12pt;
+  font-size: 9.8pt;
+  line-height: 1.45;
+  break-inside: avoid;
+}
+
+.carte-conseil .rond {
+  flex: none;
+  width: 0.46in;
+  height: 0.46in;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--c-trait, var(--trait));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carte-conseil .rond img { width: 0.28in; height: 0.28in; }
+.carte-conseil strong { color: var(--c, var(--foret)); }
+.carte-conseil.c-neutre strong { color: var(--foret); }
+
+/* ---------- Texte long : méthodologie, sources ---------- */
+
+.deux-colonnes {
+  column-count: 2;
+  column-gap: 26pt;
+  column-rule: 1px solid var(--trait);
+  font-size: 9.6pt;
+  line-height: 1.48;
+}
+
+.deux-colonnes h3 {
+  font-size: 10.5pt;
+  color: var(--foret);
+  margin: 10pt 0 4pt;
+  break-after: avoid;
+}
+
+.deux-colonnes h3:first-child { margin-top: 0; }
+.deux-colonnes ul { padding-left: 14pt; margin: 0 0 6pt; }
+.deux-colonnes li { margin-bottom: 4pt; }
+
+.sources-liste { font-size: 8.6pt; line-height: 1.42; }
+.sources-liste h3 {
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sarcelle);
+  border-bottom: 1px solid var(--trait);
+  padding-bottom: 2pt;
+}
+.sources-liste p { margin: 0 0 5pt; break-inside: avoid; }
+
+/* Pastille NOUVEAU dans un paragraphe, une liste ou une carte */
+strong.nouveau, .carte-conseil strong.nouveau { font-weight: 800; color: #fff; margin-right: 3pt; }
+
+/* Fruits et légumes : colonnes plus étroites pour élargir « Pourquoi » */
+body.guide-fl table.guide col.col-aliment { width: 1.65in; }
+body.guide-fl table.guide col.col-choix { width: 1.02in; }
+body.guide-fl table.guide col.col-sources { width: 0.82in; }
+
+/* Journal */
+.intro-droite { display: flex; flex-direction: column; gap: 12pt; }
+.carte.carte-recent { break-inside: auto; }
+.frise.frise-recente { column-count: 1; }
+.frise.frise-recente li { font-size: 8.8pt; }
+.journal-complet .frise { column-count: 3; column-gap: 20pt; }
+.renvoi { font-size: 8.5pt; color: var(--gris); margin: 2pt 0 0; font-style: italic; }
