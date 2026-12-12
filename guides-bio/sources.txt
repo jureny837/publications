@@ -1,2 +1,2 @@
-guide-bio-aliments.pdf=guide-bio-aliments-2026-11-28-2.md
+guide-bio-aliments.pdf=guide-bio-aliments-2026-12-12.md
 guide-bio-fruits-legumes.pdf=guide-bio-fruits-legumes-2026-12-01-2.md
