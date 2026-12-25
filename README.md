@@ -9,6 +9,6 @@ Mis à jour automatiquement quand une nouvelle version du guide paraît.
 
 ## Sport
 
-- [Récapitulatif sportif 2026 : ski de fond, vélo, course à pied (vidéo, 75 s)](sport/recap-2026.mp4)
+- [Récapitulatif sportif 2026 : ski de fond, vélo, course à pied (vidéo, 75 s)](https://publications.reny.ca/sport/recap-2026.mp4)
 
 *Synthèses préparées avec Claude (IA). Elles ne remplacent pas l'avis d'un professionnel de la santé.*
